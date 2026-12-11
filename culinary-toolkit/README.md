@@ -1,19 +1,14 @@
-# Open Culinary Toolkit
-A dependency-free browser toolkit for culinary students and professional kitchens. Includes eight calculators for food costing, pricing, scaling, yield, ingredient purchasing and measurement.
+# Open Culinary Toolkit v1.0
+Free MIT-licensed browser tools for culinary education.
 
-## Run locally
-Open index.html in a browser. No installation or account required.
+## Features
+Eight calculators, responsive dashboard and dark mode, multi-dish master indent with yield adjustment and aggregation, recipe cards with portion costing, CSV downloads and browser print/Save PDF, six learning topics and eight practice questions.
 
-## GitHub Pages
-In repository Settings → Pages, select Deploy from a branch, master, / (root), and Save. The toolkit is in the culinary-toolkit folder.
+## Usage
+Open index.html in a browser or visit https://yogesh1005.github.io/culinary-toolkit/ . No server or account required. Use consistent units for matching ingredients. Recipe cost rates must match the quantity unit. CSV opens in Excel; PDF uses the browser print dialog. Entries are not saved after reload. Learning notes are introductory, not an official syllabus.
 
-## Test
-Run node test.js with Node.js installed.
+## Tests
+Run `node test.js` from this folder. Tests cover calculation logic and CSV escaping; browser interactions require manual testing.
 
 ## Contribute
-Report reproducible bugs or propose improvements in GitHub Issues. Include sample inputs and expected results with calculation changes. Do not include private recipes or personal information.
-
-## Limitations
-Costs exclude tax, labour and overhead unless included in the input. Recipe scaling may require practical adjustments. The indent calculator handles one ingredient at a time. This is an initial release with no verified adoption metrics.
-
-MIT license. Maintainer: Yogesh Kumar Bhati.
+Report bugs and suggestions in GitHub Issues with reproducible examples. Do not include private information. Costs exclude labour, tax and overhead unless included in inputs. Maintainer: Yogesh Kumar Bhati. MIT license.
