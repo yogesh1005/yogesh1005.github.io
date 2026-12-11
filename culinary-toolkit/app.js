@@ -1,0 +1,12 @@
+'use strict';
+const tools=[
+['Food cost percentage',[['Ingredient cost (₹)',60],['Selling price (₹)',200]],([a,b])=>b>0?a/b*100:null,'%','Cost ÷ selling price × 100'],
+['Menu selling price',[['Ingredient cost (₹)',60],['Target food cost (%)',30]],([a,b])=>b>0&&b<=100?a*100/b:null,'₹','Cost ÷ target food cost fraction'],
+['Recipe scaling',[['Original portions',10],['Desired portions',25],['Original ingredient (g)',500]],([a,b,c])=>a>0?b*c/a:null,'g','Original quantity × desired portions ÷ original portions'],
+['Yield percentage',[['As purchased weight (kg)',5],['Edible weight (kg)',4]],([a,b])=>a>0&&b<=a?b/a*100:null,'%','Edible weight ÷ purchased weight × 100'],
+['Purchase quantity / indent',[['Portions required',50],['Edible quantity per portion (g)',120],['Expected yield (%)',80]],([a,b,c])=>c>0&&c<=100?a*b/1000*100/c:null,'kg','Portions × edible quantity ÷ yield fraction; converted to kg'],
+['Recipe portion cost',[['Total recipe cost (₹)',800],['Portions produced',20]],([a,b])=>b>0?a/b:null,'₹','Total recipe cost ÷ portions'],
+['Period food cost',[['Opening stock (₹)',5000],['Purchases (₹)',12000],['Closing stock (₹)',4000],['Food sales (₹)',40000]],([a,b,c,d])=>d>0&&a+b>=c?(a+b-c)/d*100:null,'%','(Opening stock + purchases − closing stock) ÷ food sales × 100'],
+['Grams to kilograms',[['Weight (g)',1500]],([a])=>a/1000,'kg','Grams ÷ 1000']];
+if(typeof module!=='undefined')module.exports=tools;
+if(typeof document!=='undefined')for(const [name,fields,calc,unit,formula] of tools){const section=document.createElement('section');const h=document.createElement('h2');h.textContent=name;section.append(h);const inputs=fields.map(([label,value])=>{const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type='number';i.min='0';i.step='any';i.value=value;l.append(i);section.append(l);return i});const out=document.createElement('output');out.setAttribute('aria-live','polite');section.append(out);const note=document.createElement('small');note.textContent=formula;section.append(note);function update(){const values=inputs.map(i=>i.valueAsNumber);const result=values.every(v=>Number.isFinite(v)&&v>=0)?calc(values):null;out.textContent=result!==null&&Number.isFinite(result)?result.toLocaleString('en-IN',{maximumFractionDigits:3})+' '+unit:'Enter valid quantities and a positive denominator.'}inputs.forEach(i=>i.addEventListener('input',update));update();document.querySelector('main').append(section)}
